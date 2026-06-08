@@ -1,0 +1,68 @@
+{
+  "id": "golang-backend-2026",
+  "resume": {
+    "name": "庄镇源",
+    "experience": "6年",
+    "targetPosition": "后端开发 / Golang",
+    "location": "深圳",
+    "techStack": [
+      "Go",
+      "gRPC",
+      "MySQL",
+      "Redis",
+      "Kafka",
+      "Docker",
+      "Kubernetes",
+      "PHP",
+      "Node.js",
+      "ClickHouse"
+    ],
+    "projects": [
+      "IM 百万级长连接消息服务 (Go+gRPC+Kafka)",
+      "游戏服务器调度网关 (Go+K8S)",
+      "K8S 集群搭建 + 分布式爬虫调度",
+      "BI 数据分析平台 (NestJS+GraphQL+ClickHouse)",
+      "版本发布系统 (AWS EKS+Go+Helm)"
+    ]
+  },
+  "progress": {
+    "totalQuestions": 10,
+    "correct": 1,
+    "partial": 3,
+    "wrong": 6,
+    "skipped": 0,
+    "rounds": 1
+  },
+  "topics": {
+    "go": {
+      "total": 4,
+      "correct": 1,
+      "rate": 0.25
+    },
+    "mysql": {
+      "total": 1,
+      "correct": 0,
+      "rate": 0
+    },
+    "redis": {
+      "total": 2,
+      "correct": 0,
+      "rate": 0
+    },
+    "k8s": {
+      "total": 1,
+      "correct": 0.5,
+      "rate": 0.5
+    },
+    "grpc": {
+      "total": 1,
+      "correct": 1,
+      "rate": 1
+    },
+    "kafka": {
+      "total": 1,
+      "correct": 0,
+      "rate": 0
+    }
+  }
+}
