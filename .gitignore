@@ -17,5 +17,16 @@ __pycache__/
 *.pyc
 .env
 
+# Go
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+/interviewer
+vendor/
+
 # Claude Code
 .claude/

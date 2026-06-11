@@ -1,0 +1,127 @@
+{
+  "id": "golang-backend-2026",
+  "created": "2026-06-09",
+  "resumeRef": "resume.json",
+  "questions": [
+    {
+      "id": 1,
+      "title": "channel 底层实现与有/无缓冲区别",
+      "topic": "channel",
+      "tags": [
+        "Go"
+      ],
+      "difficulty": 3,
+      "result": "partial",
+      "round": 1,
+      "date": "2026-06-09"
+    },
+    {
+      "id": 2,
+      "title": "sync.Map 读写分离原理",
+      "topic": "sync",
+      "tags": [
+        "Go"
+      ],
+      "difficulty": 3,
+      "result": "wrong",
+      "round": 1,
+      "date": "2026-06-09"
+    },
+    {
+      "id": 3,
+      "title": "MVCC 与 InnoDB 事务隔离级别",
+      "topic": "mysql",
+      "tags": [
+        "MySQL"
+      ],
+      "difficulty": 3,
+      "result": "wrong",
+      "round": 1,
+      "date": "2026-06-09"
+    },
+    {
+      "id": 4,
+      "title": "分布式锁实现与续约机制",
+      "topic": "distributed-lock",
+      "tags": [
+        "Redis"
+      ],
+      "difficulty": 3,
+      "result": "wrong",
+      "round": 1,
+      "date": "2026-06-09"
+    },
+    {
+      "id": 5,
+      "title": "Pod 生命周期与健康检查",
+      "topic": "pod",
+      "tags": [
+        "Kubernetes"
+      ],
+      "difficulty": 3,
+      "result": "partial",
+      "round": 1,
+      "date": "2026-06-09"
+    },
+    {
+      "id": 6,
+      "title": "GMP 调度模型与 work-stealing",
+      "topic": "gmp",
+      "tags": [
+        "Go"
+      ],
+      "difficulty": 4,
+      "result": "wrong",
+      "round": 1,
+      "date": "2026-06-09"
+    },
+    {
+      "id": 7,
+      "title": "HTTP/2 与流式通信",
+      "topic": "http2",
+      "tags": [
+        "gRPC"
+      ],
+      "difficulty": 3,
+      "result": "correct",
+      "round": 1,
+      "date": "2026-06-09"
+    },
+    {
+      "id": 8,
+      "title": "分区机制与消费者分配",
+      "topic": "partition",
+      "tags": [
+        "Kafka"
+      ],
+      "difficulty": 3,
+      "result": "wrong",
+      "round": 1,
+      "date": "2026-06-09"
+    },
+    {
+      "id": 9,
+      "title": "内存优化与数据结构选择",
+      "topic": "memory",
+      "tags": [
+        "Redis"
+      ],
+      "difficulty": 3,
+      "result": "wrong",
+      "round": 1,
+      "date": "2026-06-09"
+    },
+    {
+      "id": 10,
+      "title": "goroutine 泄漏排查与 channel 死锁",
+      "topic": "goroutine",
+      "tags": [
+        "Go"
+      ],
+      "difficulty": 3,
+      "result": "partial",
+      "round": 1,
+      "date": "2026-06-09"
+    }
+  ]
+}

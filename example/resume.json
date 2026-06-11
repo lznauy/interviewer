@@ -1,0 +1,50 @@
+{
+  "name": "张三",
+  "totalYears": 6,
+  "isCS": true,
+  "domain": null,
+  "skills": [
+    "Go",
+    "gRPC",
+    "MySQL",
+    "Redis",
+    "Kafka",
+    "Docker",
+    "Kubernetes",
+    "PHP",
+    "Node.js",
+    "ClickHouse"
+  ],
+  "projects": [
+    {
+      "name": "IM 百万级长连接消息服务",
+      "description": "Go+gRPC+Kafka 实现的即时通讯系统",
+      "depth": 3,
+      "techStack": ["Go", "gRPC", "Kafka"]
+    },
+    {
+      "name": "游戏服务器调度网关",
+      "description": "Go+K8S 游戏服务器网关",
+      "depth": 3,
+      "techStack": ["Go", "Kubernetes"]
+    },
+    {
+      "name": "K8S 集群搭建 + 分布式爬虫调度",
+      "description": "Kubernetes 集群运维和爬虫调度系统",
+      "depth": 3,
+      "techStack": ["Kubernetes", "Docker"]
+    },
+    {
+      "name": "BI 数据分析平台",
+      "description": "NestJS+GraphQL+ClickHouse 数据分析平台",
+      "depth": 3,
+      "techStack": ["Node.js", "ClickHouse"]
+    },
+    {
+      "name": "版本发布系统",
+      "description": "AWS EKS+Go+Helm 版本发布系统",
+      "depth": 3,
+      "techStack": ["Go", "Kubernetes", "Docker"]
+    }
+  ]
+}
