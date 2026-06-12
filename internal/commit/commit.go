@@ -67,6 +67,7 @@ func Run(dir string, input Input) (*Output, error) {
 			ResumeRef: "resume.json",
 			Questions: []bank.Question{},
 		}
+		b.InitMaxID()
 	}
 
 	// Process questions: update existing (if ID provided) or append new
@@ -94,7 +95,7 @@ func Run(dir string, input Input) (*Output, error) {
 			// New question: append
 			id := nextID
 			nextID++
-			b.Questions = append(b.Questions, bank.Question{
+			b.AddQuestion(bank.Question{
 				ID:         id,
 				Title:      q.Title,
 				Topic:      q.Topic,

@@ -83,10 +83,27 @@ func TestNextID(t *testing.T) {
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
 			b := &Bank{Questions: tt.questions}
+			b.InitMaxID() // 初始化缓存
 			if got := b.NextID(); got != tt.want {
 				t.Errorf("NextID() = %d, want %d", got, tt.want)
 			}
 		})
+	}
+}
+
+func TestNextID_AfterAddQuestion(t *testing.T) {
+	b := &Bank{}
+	b.InitMaxID()
+	if got := b.NextID(); got != 1 {
+		t.Errorf("NextID() = %d, want 1", got)
+	}
+	b.AddQuestion(Question{ID: 1, Title: "q1"})
+	if got := b.NextID(); got != 2 {
+		t.Errorf("NextID() after add = %d, want 2", got)
+	}
+	b.AddQuestion(Question{ID: 5, Title: "q5"})
+	if got := b.NextID(); got != 6 {
+		t.Errorf("NextID() after add gap = %d, want 6", got)
 	}
 }
 

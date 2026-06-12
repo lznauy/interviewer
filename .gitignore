@@ -30,3 +30,4 @@ vendor/
 
 # Claude Code
 .claude/
+.nekocode/

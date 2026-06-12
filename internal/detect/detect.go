@@ -2,6 +2,8 @@ package detect
 
 import (
 	"encoding/json"
+	"fmt"
+	"os"
 	"path/filepath"
 	"sort"
 
@@ -39,7 +41,11 @@ func Run(root string) ([]Session, error) {
 		}
 		pattern = filepath.Join(pattern, "bank.json")
 
-		matches, _ := filepath.Glob(pattern)
+		matches, err := filepath.Glob(pattern)
+		if err != nil {
+			fmt.Fprintf(os.Stderr, "警告: 扫描路径 %s 失败: %v\n", pattern, err)
+			continue
+		}
 		for _, match := range matches {
 			dir := filepath.Dir(match)
 			if seen[dir] {
@@ -52,7 +58,6 @@ func Run(root string) ([]Session, error) {
 				continue
 			}
 
-			// Build topic stats
 			topicStats := b.TopicStatsList()
 			topics := make([]TopicStat, len(topicStats))
 			for i, ts := range topicStats {

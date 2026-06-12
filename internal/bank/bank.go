@@ -34,6 +34,7 @@ type Bank struct {
 	Created   string     `json:"created"`
 	ResumeRef string     `json:"resumeRef"`
 	Questions []Question `json:"questions"`
+	maxID     int        // 缓存最大 ID，避免每次遍历
 }
 
 // Load reads bank.json from the given directory.
@@ -46,7 +47,19 @@ func Load(dir string) (*Bank, error) {
 	if err := json.Unmarshal(b, &bank); err != nil {
 		return nil, err
 	}
+	// 初始化 maxID 缓存
+	bank.InitMaxID()
 	return &bank, nil
+}
+
+// InitMaxID 初始化 maxID 缓存
+func (b *Bank) InitMaxID() {
+	b.maxID = 0
+	for _, q := range b.Questions {
+		if q.ID > b.maxID {
+			b.maxID = q.ID
+		}
+	}
 }
 
 // Save writes bank.json to the given directory.
@@ -60,13 +73,15 @@ func (b *Bank) Save(dir string) error {
 
 // NextID returns the next available question ID.
 func (b *Bank) NextID() int {
-	maxID := 0
-	for _, q := range b.Questions {
-		if q.ID > maxID {
-			maxID = q.ID
-		}
+	return b.maxID + 1
+}
+
+// AddQuestion 添加新题目并更新 maxID 缓存
+func (b *Bank) AddQuestion(q Question) {
+	b.Questions = append(b.Questions, q)
+	if q.ID > b.maxID {
+		b.maxID = q.ID
 	}
-	return maxID + 1
 }
 
 // CorrectRate returns the overall correct rate.

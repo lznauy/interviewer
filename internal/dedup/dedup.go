@@ -121,19 +121,28 @@ func longestCommonSubstring(a, b string) int {
 	ra := []rune(a)
 	rb := []rune(b)
 	la, lb := len(ra), len(rb)
-	maxLen := 0
-	dp := make([][]int, la+1)
-	for i := range dp {
-		dp[i] = make([]int, lb+1)
+	if la == 0 || lb == 0 {
+		return 0
 	}
+	maxLen := 0
+	// 滚动数组优化：只用两行，空间复杂度 O(n)
+	prev := make([]int, lb+1)
+	curr := make([]int, lb+1)
 	for i := 1; i <= la; i++ {
 		for j := 1; j <= lb; j++ {
 			if ra[i-1] == rb[j-1] {
-				dp[i][j] = dp[i-1][j-1] + 1
-				if dp[i][j] > maxLen {
-					maxLen = dp[i][j]
+				curr[j] = prev[j-1] + 1
+				if curr[j] > maxLen {
+					maxLen = curr[j]
 				}
+			} else {
+				curr[j] = 0
 			}
+		}
+		prev, curr = curr, prev
+		// 重置 curr 为全零
+		for k := range curr {
+			curr[k] = 0
 		}
 	}
 	return maxLen
